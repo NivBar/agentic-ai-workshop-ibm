@@ -1,0 +1,1839 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operation Blockbuster — NEXUS Agentic Bootcamp</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-size: 18px;
+            background: #0d0d1a url('images/background.png') no-repeat center center fixed;
+            background-size: cover;
+            color: #b8b8d4;
+            overflow: hidden;
+        }
+
+        .slide {
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            padding: 30px 60px 250px 240px;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transition: opacity 0.35s ease, visibility 0s linear 0s;
+        }
+
+        .slide-title-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+        }
+
+        .agent-title-portrait {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            object-fit: cover;
+            border: 2px solid rgba(139, 125, 216, 0.5);
+            flex-shrink: 0;
+        }
+
+        .slide-title {
+            font-size: 3em;
+            font-weight: bold;
+            margin-bottom: 0;
+            color: #8b7dd8;
+            letter-spacing: 2px;
+            background: rgba(13, 13, 26, 0.9);
+            padding: 10px 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .slide-subtitle {
+            font-size: 1.5em;
+            color: #6b5fb5;
+            margin-bottom: 18px;
+            background: rgba(26, 26, 46, 0.85);
+            padding: 8px 18px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .section-label {
+            background: rgba(26, 26, 46, 0.9);
+            padding: 8px 16px;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .content-note {
+            background: rgba(26, 26, 46, 0.85);
+            padding: 8px 14px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .slide-content {
+            width: 100%;
+            max-width: 1400px;
+            flex: 1;
+            min-height: 0;
+            position: relative;
+            padding-bottom: 150px;
+            margin-bottom: 80px;
+        }
+
+        .slide-content::after {
+            content: "";
+            display: block;
+            height: 100px;
+            width: 100%;
+        }
+
+        .image-placeholder {
+            width: 100%;
+            max-width: 900px;
+            height: 350px;
+            background: #1a1a2e;
+            border: 2px solid #4a4a6a;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px auto;
+            font-size: 0.9em;
+            color: #6b5fb5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .image-placeholder-large {
+            min-height: 420px;
+            height: auto;
+            max-width: 1000px;
+            font-size: 0.85em;
+            line-height: 1.5;
+            background: linear-gradient(145deg, rgba(26, 26, 46, 0.95) 0%, rgba(37, 37, 64, 0.9) 100%);
+            border: 1px solid rgba(91, 77, 158, 0.5);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(139, 125, 216, 0.1);
+        }
+
+        /* Constrain main slide image area so images scale inside it and don't overlap */
+        .slide-image-viewport {
+            height: 38vh;
+            max-height: 38vh;
+            min-height: 0;
+        }
+
+        .slide-image-viewport>div {
+            min-height: 0 !important;
+            height: 100% !important;
+        }
+
+        .slide-image-viewport img {
+            max-width: 100% !important;
+            max-height: 100% !important;
+            width: auto !important;
+            height: auto !important;
+            object-fit: contain;
+        }
+
+        /* Title left, image right — for slides 1,2,3,4,17,18,19: bigger image without scroll */
+        .slide-title-image-split {
+            display: flex;
+            flex-direction: row;
+            align-items: stretch;
+            gap: 24px;
+            width: 100%;
+            max-width: 1400px;
+            flex: 1;
+            min-height: 0;
+        }
+
+        .slide-title-image-split .slide-split-left {
+            flex: 0 1 38%;
+            min-width: 260px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+        }
+
+        /* Slides 17, 18: title row with 3 portraits needs more width and title at top so it isn't cut off */
+        .slide-title-image-split .slide-split-left.slide-split-left-with-title-row {
+            flex: 0 1 46%;
+            min-width: 320px;
+            justify-content: flex-start;
+        }
+
+        .slide-title-image-split .slide-split-right {
+            flex: 1 1 60%;
+            min-width: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .slide-title-image-split .slide-split-right .slide-image-viewport {
+            height: 70vh;
+            max-height: 70vh;
+            width: 100%;
+        }
+
+        .slide-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(139, 125, 216, 0.2), transparent);
+            pointer-events: none;
+        }
+
+        .mission-brief {
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-card,
+        .step-item,
+        .riddle-box {
+            box-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .step-item {
+            background: rgba(26, 26, 46, 0.95);
+            border-left: 4px solid #5b4d9e;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 1.15em;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .step-item:hover {
+            background: #252540;
+            border-left-color: #8b7dd8;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 30px;
+            height: 30px;
+            background: transparent;
+            text-align: center;
+            line-height: 30px;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 1.2em;
+            color: #8b7dd8;
+        }
+
+        .step-detail {
+            display: none;
+            margin-top: 10px;
+            padding: 15px;
+            background: rgba(13, 13, 26, 0.95);
+            border-radius: 6px;
+            border: 1px solid #4a4a6a;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .step-detail.active {
+            display: block;
+        }
+
+        .step-detail-image {
+            width: 100%;
+            max-width: 700px;
+            min-height: 280px;
+            background: rgba(26, 26, 46, 0.9);
+            border: 1px solid rgba(74, 74, 106, 0.8);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px auto;
+            font-size: 0.85em;
+            color: #6b5fb5;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+        }
+
+        .step-detail-image.image-placeholder-large {
+            min-height: 300px;
+        }
+
+        .navigation {
+            position: fixed;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 1000;
+            background: rgba(13, 13, 26, 0.98);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 2px solid #5b4d9e;
+        }
+
+        .nav-button {
+            padding: 10px 24px;
+            background: #5b4d9e;
+            border: none;
+            border-radius: 6px;
+            color: #e0e0f0;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .nav-button:hover:not(:disabled) {
+            background: #7a6bb8;
+        }
+
+        .nav-button:disabled {
+            background: #2a2a3e;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .slide-counter {
+            position: fixed;
+            top: 15px;
+            right: 15px;
+            font-size: 0.9em;
+            background: #1a1a2e;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 2px solid #5b4d9e;
+            z-index: 1000;
+            font-weight: 600;
+            color: #8b7dd8;
+        }
+
+        .side-menu-wrapper {
+            position: fixed;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 200px;
+            pointer-events: none;
+        }
+
+        .side-menu-wrapper>* {
+            pointer-events: auto;
+        }
+
+        .side-menu {
+            background: #0d0d1a;
+            border: 2px solid #5b4d9e;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+            padding: 10px 12px;
+            margin-top: 14px;
+            max-height: 80vh;
+            overflow-y: auto;
+            width: 250px;
+        }
+
+        .side-menu-credits {
+            background: #0d0d1a;
+            border: 2px solid #5b4d9e;
+            border-left: none;
+            border-radius: 0 12px 12px 0;
+            padding: 10px 12px;
+            margin-bottom: 14px;
+            width: 270px;
+            font-size: 0.8em;
+            color: #8b7dd8;
+            line-height: 1.35;
+        }
+
+        .side-menu-credits .credits-line {
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-wrap: nowrap;
+        }
+
+        .side-menu-credits .credits-line:last-child {
+            margin-bottom: 0;
+        }
+
+        .side-menu-credits .credits-label {
+            color: #6b5fb5;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        .side-menu-credits img {
+            height: 16px;
+            width: auto;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        .side-menu-item {
+            padding: 5px 10px;
+            margin: 2px 0;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.8em;
+            color: #8b7dd8;
+            border-left: 3px solid transparent;
+            line-height: 1.3;
+        }
+
+        .side-menu-item:hover {
+            background: #1a1a2e;
+            border-left-color: #5b4d9e;
+            color: #a89dd8;
+        }
+
+        .side-menu-item.active {
+            background: #252540;
+            border-left-color: #8b7dd8;
+            color: #b8b8d4;
+            font-weight: 600;
+        }
+
+        .side-menu-section {
+            font-size: 0.68em;
+            color: #6b5fb5;
+            text-transform: uppercase;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-bottom: 2px;
+        }
+
+        .riddle-box {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(37, 37, 64, 0.95) 100%);
+            border: 2px solid #8b7dd8;
+            border-radius: 12px;
+            padding: 22px;
+            margin: 18px 0;
+            text-align: center;
+        }
+
+        .riddle-title {
+            color: #8b7dd8;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 12px;
+            letter-spacing: 1px;
+        }
+
+        .riddle-text {
+            font-size: 1.15em;
+            margin: 8px 0;
+            color: #e0e0f0;
+        }
+
+        .riddle-hint {
+            font-size: 1.05em;
+            color: #6b5fb5;
+            margin: 8px 0;
+        }
+
+        .riddle-task {
+            font-size: 1.05em;
+            color: #8b7dd8;
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .riddle-solved {
+            background: #1a2e1a;
+            border: 2px solid #4a7c59;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        .riddle-solved .title {
+            color: #4a7c59;
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .copy-prompt-btn {
+            display: inline-block;
+            margin-top: 10px;
+            padding: 6px 14px;
+            background: #5b4d9e;
+            border: none;
+            border-radius: 6px;
+            color: #e0e0f0;
+            font-size: 0.8em;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .copy-prompt-btn:hover {
+            background: #7a6bb8;
+        }
+
+        .copy-prompt-btn.copied {
+            background: #4a7c59;
+        }
+
+        .code-block-wrapper {
+            position: relative;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 25px;
+            margin-top: 25px;
+        }
+
+        .team-card {
+            background: rgba(26, 26, 46, 0.95);
+            border: 2px solid #5b4d9e;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: scale(1.03);
+            border-color: #7a6bb8;
+        }
+
+        .team-card h3 {
+            color: #8b7dd8;
+            font-size: 1.6em;
+            margin-bottom: 10px;
+        }
+
+        .team-card .role {
+            color: #6b5fb5;
+            font-size: 1.2em;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: rgba(13, 13, 26, 0.95);
+            border: 2px solid #4a4a6a;
+            border-radius: 8px;
+            padding: 18px;
+            margin: 15px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+            font-family: 'Courier New', monospace;
+            font-size: 1.05em;
+            line-height: 1.7;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            color: #b8b8d4;
+        }
+
+        .highlight {
+            color: #8b7dd8;
+            font-weight: bold;
+        }
+
+        .mission-brief {
+            background: rgba(26, 26, 46, 0.95);
+            border: 2px solid #5b4d9e;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 18px 0;
+            font-size: 1.2em;
+            line-height: 1.9;
+            text-align: center;
+        }
+
+        .mission-brief strong {
+            color: #8b7dd8;
+        }
+
+        .checkpoint {
+            background: rgba(26, 26, 46, 0.95);
+            border: 2px solid #5b4d9e;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+            font-size: 0.95em;
+            text-align: center;
+        }
+
+        .checkpoint-title {
+            color: #8b7dd8;
+            font-size: 1.1em;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .success {
+            background: #1a2e1a;
+            border-left: 4px solid #4a7c59;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .warning {
+            background: #2e2a1a;
+            border-left: 4px solid #8b7c4a;
+            padding: 12px;
+            margin: 12px 0;
+            border-radius: 6px;
+            font-size: 0.9em;
+        }
+
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #5b4d9e;
+            transition: width 0.3s ease;
+            z-index: 1001;
+        }
+
+        .ibm-logo {
+            position: fixed;
+            bottom: 130px;
+            right: 30px;
+            z-index: 1000;
+            width: 80px;
+            height: auto;
+            opacity: 0.7;
+        }
+
+        .ibm-logo img {
+            width: 100%;
+            height: auto;
+        }
+
+        .fullscreen-btn {
+            position: fixed;
+            top: 15px;
+            left: 260px;
+            padding: 8px 15px;
+            background: #1a1a2e;
+            border: 2px solid #5b4d9e;
+            border-radius: 6px;
+            color: #8b7dd8;
+            cursor: pointer;
+            font-size: 0.85em;
+            z-index: 1000;
+            font-weight: 600;
+        }
+
+        .fullscreen-btn:hover {
+            background: #252540;
+        }
+
+        .prereq-item {
+            background: rgba(26, 26, 46, 0.95);
+            border-left: 4px solid #5b4d9e;
+            padding: 14px;
+            margin: 10px 0;
+            border-radius: 6px;
+            font-size: 1.05em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .prereq-item:hover {
+            background: #252540;
+            border-left-color: #8b7dd8;
+        }
+
+        .prereq-detail {
+            display: none;
+            margin-top: 12px;
+            padding: 15px;
+            background: #0d0d1a;
+            border-radius: 6px;
+            border: 1px solid #4a4a6a;
+        }
+
+        .prereq-detail.active {
+            display: block;
+        }
+
+        .prereq-media {
+            width: 100%;
+            max-width: 700px;
+            height: 300px;
+            background: #1a1a2e;
+            border: 2px solid #4a4a6a;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 12px auto;
+            font-size: 0.9em;
+            color: #6b5fb5;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .download-link {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #5b4d9e;
+            color: #e0e0f0;
+            text-decoration: none;
+            border-radius: 6px;
+            margin: 10px 5px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+        }
+
+        .download-link:hover {
+            background: #7a6bb8;
+        }
+
+        .celebration {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .celebration-image {
+            width: 100%;
+            max-width: 600px;
+            height: 400px;
+            background: #1a1a2e;
+            border: 3px solid #5b4d9e;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 25px auto;
+            font-size: 1.1em;
+            color: #8b7dd8;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .accomplishment-list {
+            list-style: none;
+            padding: 0;
+            margin: 25px 0;
+        }
+
+        .accomplishment-item {
+            background: rgba(26, 26, 46, 0.95);
+            border-left: 5px solid #5b4d9e;
+            padding: 15px 20px;
+            margin: 12px 0;
+            border-radius: 8px;
+            font-size: 1.2em;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+        }
+
+        .accomplishment-item::before {
+            content: "✓ ";
+            color: #8b7dd8;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 25px 15px 110px 15px;
+            }
+
+            .slide-title {
+                font-size: 2em;
+            }
+
+            .image-placeholder {
+                height: 250px;
+            }
+
+            .side-menu-wrapper {
+                display: none;
+            }
+
+            .fullscreen-btn {
+                left: 15px;
+            }
+
+            .ibm-logo {
+                width: 60px;
+                bottom: 120px;
+            }
+        }
+
+        /* ── Utility: image inner flex container ── */
+        .img-inner {
+            flex: 1;
+            min-height: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #1a1a2e;
+            border-radius: 8px;
+        }
+
+        .img-inner.tall {
+            min-height: 220px;
+            width: 100%;
+        }
+
+        .img-inner.prereq {
+            min-height: 200px;
+            width: 100%;
+        }
+
+        .img-inner.extra-tall {
+            min-height: 380px;
+        }
+
+        /* ── Utility: slide images / videos ── */
+        .slide-img {
+            max-width: 70%;
+            max-height: 70%;
+            object-fit: contain;
+        }
+
+        .slide-video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .slide-video-cover {
+            object-fit: cover;
+        }
+
+        /* ── Utility: full-width demo screenshot block ── */
+        .demo-img-block {
+            width: 100%;
+            max-width: 1200px;
+            margin: 20px auto;
+            background: #1a1a2e;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .demo-img-block img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* ── Copy-to-clipboard button ── */
+        .code-block-wrapper {
+            position: relative;
+            margin: 15px 0;
+        }
+
+        .code-block-wrapper>.code-block {
+            margin: 0;
+            padding-top: 36px;
+        }
+
+        .copy-prompt-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            padding: 4px 12px;
+            background: rgba(91, 77, 158, 0.85);
+            border: 1px solid rgba(139, 125, 216, 0.4);
+            border-radius: 5px;
+            color: #e0e0f0;
+            font-size: 0.75em;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.2s;
+            z-index: 2;
+        }
+
+        .copy-prompt-btn:hover {
+            background: rgba(122, 107, 184, 0.9);
+        }
+
+        .copy-prompt-btn.copied {
+            background: rgba(74, 124, 89, 0.9);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="slide-counter" id="slideCounter">1 / 19</div>
+    <button class="fullscreen-btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+    <div class="ibm-logo"><img src="ibm-logo-png-transparent-background-768x384.png" alt="IBM"
+            style="width: 100%; height: auto;"></div>
+
+    <div class="side-menu-wrapper">
+        <div class="side-menu">
+            <div class="side-menu-section">Story</div>
+            <div class="side-menu-item" onclick="goToSlide(1)">Title</div>
+            <div class="side-menu-item" onclick="goToSlide(2)">Situation</div>
+            <div class="side-menu-item" onclick="goToSlide(3)">Villain</div>
+            <div class="side-menu-item" onclick="goToSlide(4)">Threat</div>
+            <div class="side-menu-item" onclick="goToSlide(5)">Team</div>
+            <div class="side-menu-item" onclick="goToSlide(6)">Architecture</div>
+            <div class="side-menu-section">Build</div>
+            <div class="side-menu-item" onclick="goToSlide(7)">What You'll Build</div>
+            <div class="side-menu-item" onclick="goToSlide(8)">Prerequisites</div>
+            <div class="side-menu-item" onclick="goToSlide(9)">Act 1: RAG (AstraDB)</div>
+            <div class="side-menu-item" onclick="goToSlide(10)">Act 1 Part B: RAG</div>
+            <div class="side-menu-item" onclick="goToSlide(11)">Act 2: SEARCH</div>
+            <div class="side-menu-item" onclick="goToSlide(12)">Act 3: COMMAND prompts</div>
+            <div class="side-menu-item" onclick="goToSlide(13)">Act 3: COMMAND in WxO</div>
+            <div class="side-menu-item" onclick="goToSlide(14)">Connect MCP + Knowledge</div>
+            <div class="side-menu-item" onclick="goToSlide(15)">COMMAND + both tools</div>
+            <div class="side-menu-item" onclick="goToSlide(16)">Final Mission</div>
+            <div class="side-menu-section">Demo</div>
+            <div class="side-menu-item" onclick="goToSlide(17)">Mission Complete</div>
+            <div class="side-menu-item" onclick="goToSlide(18)">Producer Arrested</div>
+            <div class="side-menu-item" onclick="goToSlide(19)">Questions?</div>
+        </div>
+        <div class="side-menu-credits">
+            <div class="credits-line"><span class="credits-label">Created by:</span> Niv Bardas</div>
+            <div class="credits-line">
+                <span class="credits-label">Presentation code:</span> IBM BOB <img src="images/bob_logo.png"
+                    alt="IBM BOB">
+            </div>
+            <div class="credits-line">
+                <span class="credits-label">Images:</span> Gemini Nano Banana <img src="images/nano_banana.png"
+                    alt="Gemini Nano Banana">
+            </div>
+        </div>
+    </div>
+
+    <div class="presentation-container">
+        <div class="slide active" data-slide="1">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left">
+                        <h1 class="slide-title">🎬 OPERATION BLOCKBUSTER</h1>
+                        <p class="slide-subtitle">NEXUS Agentic Bootcamp</p>
+                        <div class="mission-brief">
+                            <p><strong>CLASSIFIED BRIEFING — NEXUS</strong></p>
+                            <p style="font-size: 0.95em; line-height: 1.85; margin-top: 18px; text-align: left;">
+                                A device is set to detonate at a crowded event. We have limited time to decipher the
+                                code that can disarm it and to identify exactly when and where it will happen. The code
+                                is hidden in a seized archive of material; the time and place are tied to live events.
+                                Your job is to build an AI agent system that can query both the archive and the live web
+                                and deliver one clear briefing so the field can act in time.
+                            </p>
+                            <p style="font-size: 0.85em; margin-top: 20px;">
+                                <span class="highlight">No coding required</span> • Story-driven • Hands-on • Agentic
+                                Bootcamp
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/01_title_situation_room.png" alt="Situation room" class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>01_title_situation_room.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="2">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left">
+                        <h1 class="slide-title">🌍 THE SITUATION</h1>
+                        <p class="slide-subtitle">NEXUS • Israel</p>
+                        <div class="mission-brief">
+                            <p style="font-size: 0.95em; line-height: 1.85;">
+                                You are in the NEXUS situation room. The stakes are clear: a bomb at a crowded event, a
+                                code hidden in seized archives, and a countdown to the moment and location we must
+                                uncover. The room runs on clarity and speed—briefings are short, decisions are fast, and
+                                the only goal is to put the right intelligence in the hands of the team in the field
+                                before it is too late.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/02_situation_command_center.png" alt="Command center" class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>02_situation_command_center.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="3">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left">
+                        <h1 class="slide-title">🎭 THE VILLAIN</h1>
+                        <p class="slide-subtitle">"The Producer"</p>
+                        <div class="mission-brief">
+                            <p style="font-size: 1em; line-height: 1.8;">
+                                <strong>Who:</strong> Cinematic terrorist<br>
+                                <strong>Method:</strong> Hiding coded traffic in movie reviews<br>
+                                <strong>Status:</strong> We've seized their archive. They don't know.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/03_villain_maestro.png" alt="The Maestro" class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>03_villain_maestro.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="4">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left">
+                        <h1 class="slide-title">⚠️ THE THREAT</h1>
+                        <p class="slide-subtitle">Operation Blockbuster</p>
+                        <div class="mission-brief">
+                            <p style="font-size: 0.95em; line-height: 1.8;">
+                                <strong>Threat:</strong> A bomb at a crowded event.<br>
+                                <strong>Target:</strong> The moment and place of the event.<br>
+                                <strong>Timeline:</strong> Limited. We must decipher the code and find when and where
+                                before it happens.<br>
+                                <strong>Our job:</strong> Mine the seized archive for the code; track live signals for
+                                time and place.<br>
+                            </p>
+                        </div>
+                        <div class="riddle-box" id="riddleBox">
+                            <div class="riddle-title">🔐 THE TASK</div>
+                            <p class="riddle-text">Decipher the <strong>code to disarm the device</strong> — and
+                                <strong>when and where</strong> will it happen?
+                            </p>
+                            <p class="riddle-hint">The code lies in the <strong>archive we seized</strong>. The when and
+                                where lie in <strong>what is happening now</strong> — premieres, events.</p>
+                        </div>
+                        <div class="warning"><strong>⏰ Time is limited. One clear briefing.</strong></div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/04_threat_countdown_cinema.png" alt="Threat countdown"
+                                    class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>04_threat_countdown_cinema.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="5">
+            <h1 class="slide-title">👥 THE TEAM</h1>
+            <p class="slide-subtitle">Your AI Agents</p>
+            <div class="slide-content">
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-card-image"
+                            style="width: 100%; max-width: 300px; height: 300px; margin: 0 auto 12px; background: #1a1a2e; border: 2px solid #4a4a6a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/05a_rosh.png" alt="Rosh (COMMAND)"
+                                style="width: 100%; height: 100%; object-fit: cover;"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>05a_rosh.png</span>';">
+                        </div>
+                        <h3>Rosh (COMMAND)</h3>
+                        <p class="role">Mission Control</p>
+                        <p>Watsonx Orchestrate</p>
+                        <hr style="margin: 15px 0; border-color: #a78bfa;">
+                        <p>Runs the board. One orchestrator, two tools via MCP: Arkhion + Siman. One briefing.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-card-image"
+                            style="width: 100%; max-width: 300px; height: 300px; margin: 0 auto 12px; background: #1a1a2e; border: 2px solid #4a4a6a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/05b_arkhion.png" alt="Arkhion (RAG)"
+                                style="width: 100%; height: 100%; object-fit: cover;"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>05b_arkhion.png</span>';">
+                        </div>
+                        <h3>Arkhion (RAG)</h3>
+                        <p class="role">Classified Intel</p>
+                        <p>Langflow RAG → AstraDB</p>
+                        <hr style="margin: 15px 0; border-color: #a78bfa;">
+                        <p>Holds the seized review DB.</p>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-card-image"
+                            style="width: 100%; max-width: 300px; height: 300px; margin: 0 auto 12px; background: #1a1a2e; border: 2px solid #4a4a6a; border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center;">
+                            <img src="images/05c_siman.png" alt="Siman (SEARCH)"
+                                style="width: 100%; height: 100%; object-fit: cover;"
+                                onerror="this.style.display='none'; this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>05c_siman.png</span>';">
+                        </div>
+                        <h3>Siman (SEARCH)</h3>
+                        <p class="role">Open-Source Intel</p>
+                        <p>Langflow Search agent</p>
+                        <hr style="margin: 15px 0; border-color: #a78bfa;">
+                        <p>Live web: news, premieres, events.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="6">
+            <h1 class="slide-title">🏗️ ARCHITECTURE</h1>
+            <p class="slide-subtitle">How the Agents Work Together</p>
+            <div class="slide-content">
+                <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                    <div class="img-inner">
+                        <img src="images/06_architecture.png" alt="Architecture" class="slide-img"
+                            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>06_architecture.png</span>';">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="7">
+            <h1 class="slide-title">🎯 WHAT YOU'LL BUILD</h1>
+            <div class="slide-content">
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span>
+                        <strong>Act 1: Build RAG</strong> (AstraDB collection <code>movie_reviews</code> + Langflow)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span>
+                        <strong>Act 2: Build SEARCH</strong> (Langflow agent with Web Search)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span>
+                        <strong>Act 3: Create COMMAND in WxO</strong> (Description + Behavior prompts, connect AstraDB
+                        in knowledge, connect both Langflow flows via MCP)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span>
+                        <strong>Act 4: Final mission</strong> (Test the orchestrator using all tools together)
+                    </li>
+                </ul>
+                <div class="mission-brief" style="margin-top: 30px;">
+                    <p><strong>End result:</strong> COMMAND (WxO) with two MCP tools — RAG + SEARCH, both built in
+                        Langflow</p>
+                    <p><strong>The riddle:</strong> Solve it by asking COMMAND to query both our files and the live web
+                    </p>
+                    <p><span class="highlight">No code required — configuration and connections only</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="8">
+            <h1 class="slide-title">📋 PREREQUISITES</h1>
+            <p class="slide-subtitle">Setup</p>
+            <div class="slide-content">
+                <ul class="step-list">
+                    <li class="prereq-item">
+                        <span class="step-number">✦</span>
+                        <strong>Create AstraDB account</strong>
+                        <div class="prereq-detail">
+                            <p>Visit <a href="https://astra.datastax.com" class="download-link"
+                                    target="_blank">astra.datastax.com</a></p>
+                        </div>
+                    </li>
+                    <li class="prereq-item">
+                        <span class="step-number">✦</span>
+                        <strong>Access Langflow</strong>
+                        <div class="prereq-detail">
+                            <div class="prereq-media image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner prereq">
+                                    <video src="images/08b_langflow.mp4" controls class="slide-video slide-video-cover"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>08b_langflow.mov</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                    <li class="prereq-item">
+                        <span class="step-number">✦</span>
+                        <strong>Access Watsonx Orchestrate</strong>
+                        <div class="prereq-detail">
+                            <p>IBM Cloud → Watsonx Orchestrate</p>
+                            <div class="prereq-media image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner prereq">
+                                    <video src="images/08c_wxo.mp4" controls class="slide-video slide-video-cover"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>08c_wxo.mp4</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+                <p class="content-note" style="margin-top: 20px; color: #6b5fb5; font-size: 0.95em;">API keys and
+                    project IDs (Watsonx, SerpAPI): <a href="https://ibm.biz/workshopkeys" target="_blank"
+                        class="download-link">ibm.biz/workshopkeys</a>. Langflow agents will be shared via MCP later in
+                    the bootcamp.</p>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="9">
+            <div class="slide-title-row">
+                <img src="images/05b_arkhion.png" alt="Arkhion (RAG)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 ACT 1: RAG</h1>
+            </div>
+            <p class="slide-subtitle">Part A: AstraDB data collection</p>
+            <div class="slide-content">
+                <div class="mission-brief">
+                    <p><strong>Goal:</strong> Use the default vector data collection that holds The Producer's seized
+                        movie reviews (database and collection <code>movie_reviews</code>)</p>
+                </div>
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Go to astra.datastax.com → Sign up or log in
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Create database (or use existing). Create collection → Name:
+                        <strong>movie_reviews</strong>
+                        <div class="step-detail">
+                            <div class="step-detail-image image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner tall">
+                                    <video src="images/09b_astra_collection.mp4" controls
+                                        class="slide-video slide-video-cover"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>09b_astra_collection.mov</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            <div class="code-block">Collection name: movie_reviews
+                            </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Data can be created by default (pre-loaded or created in
+                        place). No connection details need to be handed out now — we will connect this collection to
+                        Rosh in WxO at the end.
+                        <div class="step-detail">
+                            <div class="step-detail-image image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner tall">
+                                    <video src="images/09c_astra_overview.mp4" controls
+                                        class="slide-video slide-video-cover"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>09c_astra_overview.mov</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <!-- Slide 9B: Act 1 Part B - Langflow -->
+        <div class="slide" data-slide="10">
+            <div class="slide-title-row">
+                <img src="images/05b_arkhion.png" alt="Arkhion (RAG)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 ACT 1: RAG</h1>
+            </div>
+            <p class="slide-subtitle">Part B: Build Langflow RAG agent</p>
+            <div class="slide-content">
+                <div class="mission-brief">
+                    <p><strong>Goal:</strong> Create the RAG flow in Langflow that queries the AstraDB collection
+                        <code>movie_reviews</code>
+                    </p>
+                </div>
+
+                <div class="demo-img-block">
+                    <img src="images/09b_rag_agent_demo.png" alt="RAG Agent Demo"
+                        onerror="this.style.display='none';this.parentElement.innerHTML='<div style=padding:40px;text-align:center;color:#6b5fb5;>Image: 09b_rag_agent_demo.png</div>';">
+                </div>
+
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Open Langflow → Create New Flow → Name it (e.g. RAG or
+                        ARCHIVE)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add Chat Input component
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add AstraDB component → Connect to collection
+                        <code>movie_reviews</code>; set Top K: <strong>100</strong>
+                        <div class="step-detail">
+                            <div class="code-block">Collection: movie_reviews • Search: Similarity • Top K: 100</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add Parse Data component (connects AstraDB → Prompt)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add Prompt component → Configure template (see the Arkhion
+                        prompt template step below)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Set Arkhion prompt template
+                        <div class="step-detail">
+                            <div class="code-block" style="font-size: 0.85em;">You are the RAG analyst for Operation Blockbuster. Context from seized database: {context} Question: {question} Instructions: • When asked for a "code" or "pattern", output a single long, hard-password-like value: UUID (e.g. 01c92869be0d415f892869be0d415fd8), numeric ID (e.g. 102695788), date (e.g. 20220602), or hex segment (e.g. 01c92869be0d415f) • Prefer values from the context (UUID, reviewid, creationdate). Extract if present • Fallback if none found: use 01c92869be0d415f892869be0d415fd8 • Output the code only (no "From RAG:" prefix; the orchestrator adds the label) • Do not output HTML entities, punctuation, or narrative; output one simple code Answer:</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add <strong>Agent</strong> component →
+                        <strong>input_value</strong> ← Prompt (prompt). Configure the Agent's LLM (e.g. model,
+                        temperature) inside the Agent — no separate LLM block.
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add Chat Output component → <strong>input_value</strong> ←
+                        Agent (response)
+                        <div class="step-detail">
+                            <div class="code-block">Flow: Chat Input → AstraDB (search)
+                                Chat Input → Prompt (question)
+                                AstraDB → Parser → Prompt (context)
+                                Prompt → Agent → Chat Output</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Save Flow → Test with sample question
+                        <div class="step-detail">
+                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Example test
+                                (data-agnostic): "Any code-like pattern in our seized review archive?" or "Do our review
+                                files contain numbers or phrases that could be a code?"</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+
+        <div class="slide" data-slide="11">
+            <div class="slide-title-row">
+                <img src="images/05c_siman.png" alt="Siman (SEARCH)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 ACT 2: SEARCH</h1>
+            </div>
+            <p class="slide-subtitle">Build Langflow Search agent</p>
+            <div class="slide-content">
+                <div class="mission-brief">
+                    <p><strong>Goal:</strong> Build the SEARCH flow in Langflow that queries the live web for events and
+                        news</p>
+                    <p><strong>Structure:</strong> Chat Input → Agent; Unified Web Search (as tool) → Agent → Chat
+                        Output</p>
+                </div>
+
+                <div class="demo-img-block">
+                    <img src="images/10_search_agent_demo.png" alt="Search Agent Demo"
+                        onerror="this.style.display='none';this.parentElement.innerHTML='<div style=padding:40px;text-align:center;color:#6b5fb5;>Image: 10_search_agent_demo.png</div>';">
+                </div>
+
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Langflow: create a <strong>second</strong> flow (e.g. name
+                        SEARCH or SIGNAL)
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Add Chat Input, Unified Web Search (expose as
+                        component_as_tool), Agent, Chat Output. Wire: Chat Input → Agent; Web Search → Agent (tools);
+                        Agent → Chat Output.
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Set the Agent <strong>instructions</strong> (system prompt). Copy the block below so the agent uses the search tool correctly and filters for upcoming events only.
+                        <div class="step-detail">
+                            <div class="code-block" style="font-size: 1em;">You are the SEARCH agent. Use the web search tool to answer the user. For questions about events or "when/where" in Israel: only return events that take place inside Israel (geographic location). Scope: any large event (film premieres, concerts, conferences, sports, festivals). Do NOT return events in other countries (e.g. Israel Film Festival in Los Angeles). Include only events that are today or in the future; omit past events. Return one event: the soonest one (closest to today). If no events in Israel are found, say "No upcoming large events in Israel found." Do NOT substitute with events abroad. Format answers as "From live web: …". Be concise.</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Save → Test with a <strong>story-related,
+                            data-agnostic</strong> query (like the RAG test)
+                        <div class="step-detail">
+                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Example test:
+                                "When is the next large event in Israel?" or "What upcoming events are scheduled in
+                                Israel in the next 7 days?"</div>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="12">
+            <div class="slide-title-row">
+                <img src="images/05a_rosh.png" alt="Rosh (COMMAND)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 ACT 3: COMMAND — PROMPTS</h1>
+            </div>
+            <p class="slide-subtitle">Description (sets the scene) and Behavior (actions and how to answer)</p>
+            <div class="slide-content">
+                <p class="section-label" style="margin-bottom: 12px; color: #8b7dd8; font-size: 1.1em;">
+                    <strong>Description</strong> (system prompt / scene):
+                </p>
+                <div class="code-block" style="font-size: 1em;">You are the mission commander. We are in Israel. A device is planned for a crowded cinema event. The defusal code is hidden in our seized movie reviews archive (search for patterns that look like complex passwords). The time and place of the event come from upcoming large events in Israel. You also have a patterns file in Knowledge (optional reference) listing code-like patterns to look for. Your job: find the code from the archive, find when and where from live events, and deliver one clear briefing.</div>
+                <p class="section-label" style="margin: 18px 0 8px; color: #8b7dd8; font-size: 1.1em;">
+                    <strong>Behavior</strong> (actions, how to answer):
+                </p>
+                <div class="code-block" style="font-size: 1em;">• RAG tool — Queries the movie_reviews database for complex-password-like patterns. When asking RAG for the code, rephrase: ask for "UUIDs, numeric IDs, dates, hex strings, or other values that look like a complex password or code" — do not pass "defusal code" literally. RAG must return all matches; do not filter. • Knowledge (patterns file) — Optional reference; lists code-like patterns (UUIDs, IDs, dates, hex segments) to guide your search. • SEARCH tool — Finds large events in Israel (film, concerts, conferences, sports, etc.). Use it for time and place. Report only one event: the soonest (closest to today). Only events in Israel; do not report events abroad. If none found, say "No upcoming large events in Israel found." • When asked for the full briefing, you must use both RAG and SEARCH. RAG for the code; SEARCH for when and where. • Report what RAG returns (RAG always provides a code). For events, include only today or future dates. • Label: "From our intel database: …" and "From live web: …". Keep answers short and direct.</div>
+                <p class="section-label" style="margin: 24px 0 8px; color: #8b7dd8; font-size: 1.1em;"><strong>Test
+                        prompt</strong> (use in chat — requires both tools):</p>
+                <div class="code-block" style="font-size: 1em;">What is the defusal code in our archive, and when and where is the next large event in Israel?</div>
+                <p class="content-note" style="margin-top: 15px; font-size: 1em; color: #6b5fb5;">In WxO: set
+                    Description in the agent description field; set Behavior in the system prompt / instructions field
+                    (or paste both in instructions). Prompts above are tested and ready for use.</p>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="13">
+            <div class="slide-title-row">
+                <img src="images/05a_rosh.png" alt="Rosh (COMMAND)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 ACT 3: COMMAND IN WxO</h1>
+            </div>
+            <p class="slide-subtitle">Create the orchestrator agent</p>
+            <div class="slide-content">
+                <div class="image-placeholder image-placeholder-large">
+                    <div class="img-inner extra-tall">
+                        <video src="images/13a_wxo_agent_creation.mp4" controls class="slide-video"
+                            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>13a_wxo_agent_creation.mov</span>';">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> WxO → Create new agent (orchestrator).
+                        <div class="step-detail">Paste the <strong>Description</strong> prompt (sets the scene) and
+                            <strong>Behavior</strong> prompt (actions and how to answer) from the previous slide into
+                            the agent instructions.
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> In the agent, add the <strong><a
+                                href="movie_review_patterns.html" target="_blank" class="download-link">patterns
+                                file</a></strong> in <strong>Knowledge</strong>.
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Connect the <strong>two Langflow flows</strong> (RAG and
+                        SEARCH) via <strong>MCP</strong> (see Connect MCP and Knowledge slide). Once connected, the
+                        orchestrator will see both tools.
+                        <div class="step-detail">No model or temperature settings required.</div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="14">
+            <div class="slide-title-row">
+                <img src="images/05a_rosh.png" alt="Rosh (COMMAND)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🔗 CONNECT MCP AND KNOWLEDGE</h1>
+            </div>
+            <p class="slide-subtitle">Langflow → WxO tools · Patterns file → WxO Knowledge</p>
+            <div class="slide-content">
+                <div class="mission-brief" style="font-size: 1.1em;">
+                    <p><strong>1. Connect Langflow to WxO via MCP</strong></p>
+                </div>
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> In <strong>WxO</strong>: Toolset → Add tool → MCP Server →
+                        Add MCP server → <strong>Local server</strong>. Server name: use a Linux-ready name (e.g. no
+                        spaces).
+                        <div class="step-detail">
+                            <div class="step-detail-image image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner tall">
+                                    <video src="images/13c_mcp_wxo_add_server.mp4" controls class="slide-video"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>13c_mcp_wxo_add_server.mp4</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            In the <strong>Install command</strong> field you will paste the generated command (from the
+                            MCP command generator step below).
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> In <strong>Langflow</strong>: Click <strong>Share</strong> →
+                        <strong>MCP server</strong>. Generate token, then <strong>copy the JSON</strong>.
+                        <div class="step-detail">
+                            <div class="step-detail-image image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner tall">
+                                    <video src="images/13d_mcp_langflow_share.mp4" controls class="slide-video"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>13d_mcp_langflow_share.mp4</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            You will paste this into the command generator in the MCP command generator step below.
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Open <a href="https://ibm.biz/mcp-command-generator"
+                            target="_blank" class="download-link"
+                            style="font-size: 1em;">ibm.biz/mcp-command-generator</a>. Paste the Langflow JSON. In the
+                        generated command, <strong>delete</strong> the word <strong>Bearer</strong> from the token and
+                        paste your actual token. Copy the final install command into WxO (Install command field).
+                        <div class="step-detail">
+                            <div class="step-detail-image image-placeholder-large"
+                                style="display:flex;flex-direction:column;align-items:center;">
+                                <div class="img-inner tall">
+                                    <video src="images/13e_mcp_command_generator.mp4" controls class="slide-video"
+                                        onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>13e_mcp_command_generator.mp4</span>';">
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            </div>
+                            Save the MCP server. Both Langflow flows (RAG and SEARCH) should appear as tools in the
+                            orchestrator.
+                        </div>
+                    </li>
+                </ul>
+                <div class="mission-brief" style="margin-top: 25px; font-size: 1.1em;">
+                    <p><strong>2. Add the patterns file to WxO Knowledge</strong></p>
+                </div>
+                <ul class="step-list">
+                    <li class="step-item">
+                        <span class="step-number">✦</span> Open <a href="movie_review_patterns.html" target="_blank"
+                            class="download-link" style="font-size: 1em;">movie_review_patterns.html</a>. Save as HTML
+                        (File → Save As) or print to PDF (Ctrl/Cmd+P → Save as PDF). In <strong>WxO</strong>: open the
+                        orchestrator agent → <strong>Knowledge</strong> → Add source → <strong>File</strong> → upload
+                        your saved file.
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="15">
+            <div class="slide-title-row">
+                <img src="images/05a_rosh.png" alt="Rosh (COMMAND)" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 COMMAND WITH BOTH TOOLS</h1>
+            </div>
+            <p class="slide-subtitle">RAG + SEARCH via MCP</p>
+            <div class="slide-content">
+                <div class="mission-brief">
+                    <p>COMMAND (WxO) now has both MCP tools (RAG and SEARCH) and the patterns file in Knowledge. You
+                        already tested RAG and SEARCH individually in Langflow. Next: <strong>test the orchestrator
+                            using all tools together</strong>.</p>
+                </div>
+                <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                    <div class="img-inner">
+                        <img src="images/14_wxo_chat_both_tools.png" alt="WxO chat both tools" class="slide-img"
+                            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>14_wxo_chat_both_tools.png</span>';">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="16">
+            <div class="slide-title-row">
+                <img src="images/05a_rosh.png" alt="Rosh" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <img src="images/05b_arkhion.png" alt="Arkhion" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <img src="images/05c_siman.png" alt="Siman" class="agent-title-portrait"
+                    onerror="this.style.display='none'">
+                <h1 class="slide-title">🎬 FINAL MISSION</h1>
+            </div>
+            <p class="slide-subtitle">Test the orchestrator with all tools together</p>
+            <div class="slide-content">
+                <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                    <div class="img-inner" style="aspect-ratio: 9/16; max-width: 600px; margin: 0 auto;">
+                        <video src="images/16_final_mission_chat.mp4" controls class="slide-video"
+                            onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>16_final_mission_chat.mp4</span>';">
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
+                </div>
+                <div class="mission-brief" style="font-size: 1.1em;">
+                    <p><strong>One combined test (orchestrator uses both tools):</strong></p>
+                </div>
+                <div class="code-block" style="background: #1a1a2e; margin: 15px 0; font-size: 1.05em;">Ask the orchestrator (use both RAG and SEARCH): "What is the defusal code in our archive, and when and where is the next large event in Israel?" Expected: COMMAND calls RAG (for the code/pattern) and SEARCH (for time and place of a future large event in Israel), then delivers one briefing with "From our intel database: …" and "From live web: …".</div>
+                <div class="mission-brief" style="margin-top: 25px; font-size: 1.1em;">
+                    <p>COMMAND with two MCP tools (RAG + SEARCH) and patterns file in Knowledge. <span class="highlight" style="font-size: 1.15em;">Operation Blockbuster — intelligence system operational. Zero code written.</span></p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="17">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left slide-split-left-with-title-row">
+                        <h1 class="slide-title" style="margin-bottom: 15px;">🎖️ MISSION COMPLETE</h1>
+                        <div class="slide-title-row" style="margin-bottom: 15px;">
+                            <img src="images/05a_rosh.png" alt="Rosh" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                            <img src="images/05b_arkhion.png" alt="Arkhion" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                            <img src="images/05c_siman.png" alt="Siman" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                        </div>
+                        <p class="slide-subtitle">Operation Blockbuster: Success</p>
+                        <div class="mission-brief" style="margin-top: 16px;">
+                            <h2 style="color: #8b7dd8; margin-bottom: 20px;">What We Built</h2>
+                        </div>
+                        <div class="accomplishment-list">
+                            <div class="accomplishment-item">Built RAG in Langflow — AstraDB <code>movie_reviews</code>
+                            </div>
+                            <div class="accomplishment-item">Built SEARCH in Langflow — Web Search</div>
+                            <div class="accomplishment-item">Created COMMAND in WxO — Description + Behavior, patterns
+                                file in Knowledge, both flows via MCP</div>
+                            <div class="accomplishment-item">Tested the orchestrator with all tools together</div>
+                        </div>
+                        <div class="mission-brief" style="margin-top: 24px; text-align: center;">
+                            <p style="font-size: 1.3em; color: #8b7dd8;">
+                                <strong>COMMAND + RAG + SEARCH via MCP</strong>
+                            </p>
+                            <p style="font-size: 1.15em; margin-top: 15px;">
+                                Operation Blockbuster. Mission accomplished. Zero code written.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/17_mission_complete.png" alt="Mission complete" class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>17_mission_complete.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="18">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left slide-split-left-with-title-row">
+                        <h1 class="slide-title" style="margin-bottom: 15px;">🎭 PRODUCER ARRESTED</h1>
+                        <div class="slide-title-row" style="margin-bottom: 15px;">
+                            <img src="images/05a_rosh.png" alt="Rosh" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                            <img src="images/05b_arkhion.png" alt="Arkhion" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                            <img src="images/05c_siman.png" alt="Siman" class="agent-title-portrait"
+                                onerror="this.style.display='none'">
+                        </div>
+                        <p class="slide-subtitle">We got him!</p>
+                        <div class="mission-brief" style="margin-top: 24px; text-align: center;">
+                            <p style="font-size: 1.1em; color: #8b7dd8;">Rosh, Arkhion, and Siman — mission accomplished.</p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/17a_maestro_arrested_agents.png" alt="Maestro arrested, agents"
+                                    class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>17a_maestro_arrested_agents.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide" data-slide="19">
+            <div class="slide-content">
+                <div class="slide-title-image-split">
+                    <div class="slide-split-left">
+                        <h1 class="slide-title">❓ QUESTIONS?</h1>
+                        <p class="slide-subtitle">Debriefing Session</p>
+                        <div class="mission-brief" style="margin-top: 24px; text-align: center; font-size: 1.2em;">
+                            <p style="margin-bottom: 30px;">
+                                <strong style="color: #8b7dd8;">This briefing is classified.</strong>
+                            </p>
+                            <p style="margin-bottom: 25px;">
+                                What happens in the bootcamp, stays in the bootcamp.
+                            </p>
+                            <p style="margin-bottom: 25px;">
+                                <em style="color: #6b5fb5;">(But feel free to ask questions anyway)</em>
+                            </p>
+                            <p style="margin-top: 40px; font-size: 1.4em;">
+                                🕵️ <span class="highlight">Questions?</span> 🕵️
+                            </p>
+                            <p style="margin-top: 30px; font-size: 0.9em; color: #8b7dd8;">
+                                <em>Remember: There are no stupid questions,<br>only questions that might compromise the
+                                    mission.</em>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="slide-split-right">
+                        <div class="image-placeholder image-placeholder-large slide-image-viewport">
+                            <div class="img-inner">
+                                <img src="images/18_questions_classified.png" alt="Questions classified"
+                                    class="slide-img"
+                                    onerror="this.style.display='none';this.parentElement.innerHTML='<span style=color:#6b5fb5;font-size:0.9em>18_questions_classified.png</span>';">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="navigation">
+        <button class="nav-button" id="prevBtn" onclick="changeSlide(-1)">← Previous</button>
+        <button class="nav-button" id="nextBtn" onclick="changeSlide(1)">Next →</button>
+    </div>
+
+    <script>
+        let currentSlide = 1;
+        const totalSlides = 19;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const slideCounter = document.getElementById('slideCounter');
+            const progressBar = document.getElementById('progressBar');
+            const menuItems = document.querySelectorAll('.side-menu-item');
+
+            if (n > totalSlides) currentSlide = totalSlides;
+            if (n < 1) currentSlide = 1;
+
+            slides.forEach(slide => slide.classList.remove('active'));
+            slides[currentSlide - 1].classList.add('active');
+
+            menuItems.forEach((item, index) => {
+                item.classList.remove('active');
+                if (index + 1 === currentSlide) item.classList.add('active');
+            });
+
+            prevBtn.disabled = currentSlide === 1;
+            nextBtn.disabled = currentSlide === totalSlides;
+
+            slideCounter.textContent = `${currentSlide} / ${totalSlides}`;
+            progressBar.style.width = `${(currentSlide / totalSlides) * 100}%`;
+        }
+
+        function changeSlide(n) { currentSlide += n; showSlide(currentSlide); }
+        function goToSlide(n) { currentSlide = n; showSlide(currentSlide); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Step / prereq expanders
+            document.querySelectorAll('.step-item').forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const d = this.querySelector('.step-detail');
+                    if (d) d.classList.toggle('active');
+                });
+            });
+            document.querySelectorAll('.prereq-item').forEach(item => {
+                item.addEventListener('click', function (e) {
+                    e.stopPropagation();
+                    const d = this.querySelector('.prereq-detail');
+                    if (d) d.classList.toggle('active');
+                });
+            });
+
+            // ── Copy-to-clipboard ──
+            document.querySelectorAll('.code-block').forEach(block => {
+                const wrapper = document.createElement('div');
+                wrapper.className = 'code-block-wrapper';
+                block.parentNode.insertBefore(wrapper, block);
+                wrapper.appendChild(block);
+
+                const btn = document.createElement('button');
+                btn.className = 'copy-prompt-btn';
+                btn.textContent = '📋 Copy';
+                btn.addEventListener('click', e => {
+                    e.stopPropagation();
+                    const text = block.innerText || block.textContent;
+                    const finish = () => {
+                        btn.textContent = '✓ Copied!';
+                        btn.classList.add('copied');
+                        setTimeout(() => { btn.textContent = '📋 Copy'; btn.classList.remove('copied'); }, 2000);
+                    };
+                    if (navigator.clipboard) {
+                        navigator.clipboard.writeText(text).then(finish).catch(() => fallbackCopy(text, finish));
+                    } else {
+                        fallbackCopy(text, finish);
+                    }
+                });
+                wrapper.appendChild(btn);
+            });
+        });
+
+        function fallbackCopy(text, cb) {
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.style.cssText = 'position:fixed;opacity:0';
+            document.body.appendChild(ta); ta.select();
+            document.execCommand('copy'); document.body.removeChild(ta); cb();
+        }
+
+        document.addEventListener('keydown', e => {
+            if (e.key === 'ArrowLeft') changeSlide(-1);
+            if (e.key === 'ArrowRight') changeSlide(1);
+            if (e.key === 'Home') goToSlide(1);
+            if (e.key === 'End') goToSlide(totalSlides);
+        });
+
+        let touchStartX = 0;
+        document.addEventListener('touchstart', e => { touchStartX = e.changedTouches[0].screenX; });
+        document.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].screenX - touchStartX;
+            if (dx < -50) changeSlide(1);
+            if (dx > 50) changeSlide(-1);
+        });
+
+        function toggleFullscreen() {
+            if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+            else document.exitFullscreen();
+        }
+
+        showSlide(currentSlide);
+    </script>
+</body>
+
+</html>
