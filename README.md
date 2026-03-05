@@ -1,4 +1,4 @@
-# Operation Blockbuster — NEXUS Agentic Bootcamp
+# Operation Blockbuster — IBM watsonx Orchestrate ADK Bootcamp
 
 An interactive HTML presentation for the IBM watsonx Orchestrate Agent Development Kit (ADK) bootcamp. This presentation guides participants through building AI agents using a cinematic spy-thriller narrative.
 
@@ -16,8 +16,8 @@ An interactive HTML presentation for the IBM watsonx Orchestrate Agent Developme
 
 1. **Clone this repository:**
    ```bash
-   git clone <your-repo-url>
-   cd <repo-name>
+   git clone https://github.com/NivBar/agentic-ai-workshop-ibm.git
+   cd agentic-ai-workshop-ibm
    ```
 
 2. **Open the presentation:**
@@ -28,10 +28,10 @@ An interactive HTML presentation for the IBM watsonx Orchestrate Agent Developme
 
 To host this presentation online:
 
-1. Go to your repository **Settings** → **Pages**
-2. Select your branch (usually `main`) as the source
+1. Go to repository **Settings** → **Pages**
+2. Select `main` branch as the source
 3. Click **Save**
-4. Access your presentation at: `https://[username].github.io/[repo-name]/bootcamp-presentation-v2.html`
+4. Access your presentation at: `https://nivbar.github.io/agentic-ai-workshop-ibm/bootcamp-presentation-v2.html`
 
 ## 📁 Repository Structure
 
@@ -118,8 +118,8 @@ To host this presentation online:
 
 ### File Size
 - HTML: ~1,800 lines (self-contained with embedded styles and scripts)
-- Images: ~27 files (PNG images and MP4 videos)
-- Total: Approximately 50-100MB (due to video content)
+- Images: 28 files (19 PNG images and 9 MP4 videos)
+- Total: Approximately 65MB
 
 ## 📝 Customization
 
@@ -149,19 +149,11 @@ Approximately 2-3 hours for the full workshop
 - Integrate MCP (Model Context Protocol) servers
 - Deploy agents in production environments
 
-## 📄 License
+## 📄 Credits
 
-Created by: Niv Bardas  
-Presentation code: IBM BOB 🤖  
+Created by: Niv Bardas
+Presentation code: IBM BOB 🤖
 Images: Gemini Nano Banana 🍌
-
-## 🤝 Contributing
-
-This presentation is part of the IBM watsonx Orchestrate ADK bootcamp materials. For questions or improvements, please contact the workshop organizers.
-
-## 📞 Support
-
-For technical issues or questions about the workshop content, please refer to the IBM watsonx Orchestrate ADK documentation or contact your workshop instructor.
 
 ---
 
