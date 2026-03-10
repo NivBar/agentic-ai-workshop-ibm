@@ -245,11 +245,17 @@
             background: rgba(26, 26, 46, 0.95);
             border-left: 4px solid #5b4d9e;
             padding: 14px;
-            margin: 10px 0;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
             border-radius: 6px;
             font-size: 1.15em;
             transition: all 0.3s ease;
             cursor: pointer;
+            border-bottom: 1px solid rgba(91, 77, 158, 0.15);
+        }
+
+        .step-item:last-child {
+            border-bottom: none;
         }
 
         .step-item:hover {
@@ -257,17 +263,64 @@
             border-left-color: #8b7dd8;
         }
 
+        /* Clickable steps with expandable content */
+        .step-item.has-detail {
+            border: 3px solid #7a6bb8;
+            box-shadow: 0 0 15px rgba(139, 125, 216, 0.5);
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95) 0%, rgba(37, 37, 64, 0.95) 100%);
+            position: relative;
+        }
+
+        .step-item.has-detail::after {
+            content: "▼ Click to expand";
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.75em;
+            color: #8b7dd8;
+            font-weight: 600;
+            opacity: 0.8;
+        }
+
+        .step-item.has-detail:hover {
+            border-color: #8b7dd8;
+            box-shadow: 0 0 20px rgba(139, 125, 216, 0.7);
+            background: linear-gradient(135deg, rgba(37, 37, 64, 0.95) 0%, rgba(45, 45, 75, 0.95) 100%);
+        }
+
+        .step-item.has-detail:hover::after {
+            opacity: 1;
+            color: #a89dd8;
+        }
+
+        .step-item.has-detail.active {
+            background: linear-gradient(135deg, #252540 0%, #2d2d4b 100%);
+            border-color: #a89dd8;
+            box-shadow: 0 0 25px rgba(168, 157, 216, 0.8);
+        }
+
+        .step-item.has-detail.active::after {
+            content: "▲ Click to collapse";
+            color: #a89dd8;
+        }
+
         .step-number {
             display: inline-block;
-            width: 30px;
-            height: 30px;
-            background: transparent;
-            text-align: center;
-            line-height: 30px;
+            background: linear-gradient(135deg, #5b4d9e 0%, #7a6bb8 100%);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-weight: 600;
             margin-right: 10px;
-            font-weight: bold;
-            font-size: 1.2em;
+            font-size: 0.85em;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            color: #e0e0f0;
+        }
+
+        .step-item strong {
+            font-size: 1.05em;
             color: #8b7dd8;
+            font-weight: 600;
         }
 
         .step-detail {
@@ -278,6 +331,10 @@
             border-radius: 6px;
             border: 1px solid #4a4a6a;
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+            font-size: 0.9em;
+            color: #b8b8d4;
+            margin-left: 35px;
+            line-height: 1.6;
         }
 
         .step-detail.active {
@@ -573,7 +630,7 @@
             border: 2px solid #4a4a6a;
             border-radius: 8px;
             padding: 18px;
-            margin: 15px 0;
+            margin: 18px 0;
             box-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
             font-family: 'Courier New', monospace;
             font-size: 1.05em;
@@ -592,7 +649,7 @@
             background: rgba(26, 26, 46, 0.95);
             border: 2px solid #5b4d9e;
             border-radius: 12px;
-            padding: 25px;
+            padding: 20px;
             margin: 18px 0;
             font-size: 1.2em;
             line-height: 1.9;
@@ -601,6 +658,14 @@
 
         .mission-brief strong {
             color: #8b7dd8;
+        }
+
+        .mission-brief p {
+            margin-bottom: 12px;
+        }
+
+        .mission-brief p:last-child {
+            margin-bottom: 0;
         }
 
         .checkpoint {
@@ -967,12 +1032,11 @@
                         <p class="slide-subtitle">NEXUS Agentic Bootcamp</p>
                         <div class="mission-brief">
                             <p><strong>CLASSIFIED BRIEFING — NEXUS</strong></p>
-                            <p style="font-size: 0.95em; line-height: 1.85; margin-top: 18px; text-align: left;">
-                                A device is set to detonate at a crowded event. We have limited time to decipher the
-                                code that can disarm it and to identify exactly when and where it will happen. The code
-                                is hidden in a seized archive of material; the time and place are tied to live events.
-                                Your job is to build an AI agent system that can query both the archive and the live web
-                                and deliver one clear briefing so the field can act in time.
+                            <p style="font-size: 1em; line-height: 1.8; margin-top: 18px; text-align: left;">
+                                <strong>Threat:</strong> Device set to detonate at crowded event<br>
+                                <strong>Challenge:</strong> Decipher the code • Find when and where<br>
+                                <strong>Intel:</strong> Code hidden in seized archive • Time/place in live events<br>
+                                <strong>Mission:</strong> Build AI agent system to query both sources and deliver one clear briefing
                             </p>
                             <p style="font-size: 0.85em; margin-top: 20px;">
                                 <span class="highlight">No coding required</span> • Story-driven • Hands-on • Agentic
@@ -999,12 +1063,11 @@
                         <h1 class="slide-title">🌍 THE SITUATION</h1>
                         <p class="slide-subtitle">NEXUS • Israel</p>
                         <div class="mission-brief">
-                            <p style="font-size: 0.95em; line-height: 1.85;">
-                                You are in the NEXUS situation room. The stakes are clear: a bomb at a crowded event, a
-                                code hidden in seized archives, and a countdown to the moment and location we must
-                                uncover. The room runs on clarity and speed—briefings are short, decisions are fast, and
-                                the only goal is to put the right intelligence in the hands of the team in the field
-                                before it is too late.
+                            <p style="font-size: 1em; line-height: 1.8;">
+                                <strong>Location:</strong> NEXUS situation room<br>
+                                <strong>Stakes:</strong> Bomb at crowded event • Code in seized archives • Countdown active<br>
+                                <strong>Protocol:</strong> Clarity and speed • Short briefings • Fast decisions<br>
+                                <strong>Goal:</strong> Right intelligence to field team before it's too late
                             </p>
                         </div>
                     </div>
@@ -1067,8 +1130,13 @@
                             <p class="riddle-text">Decipher the <strong>code to disarm the device</strong> — and
                                 <strong>when and where</strong> will it happen?
                             </p>
-                            <p class="riddle-hint">The code lies in the <strong>archive we seized</strong>. The when and
-                                where lie in <strong>what is happening now</strong> — premieres, events.</p>
+                            <p class="riddle-hint">The code lies in the <strong>archive we seized</strong> → Database search needed.<br>
+                                The when and where lie in <strong>what is happening now</strong> → Live web search needed.<br>
+                                Two sources. Two tools.</p>
+                        </div>
+                        <div class="mission-brief" style="margin-top: 15px; font-size: 0.95em; border-left: 4px solid #8b7dd8; padding: 12px;">
+                            <p><strong>The Solution:</strong></p>
+                            <p>📚 Archive → RAG tool | 🌐 Live events → Search tool | 🎯 Orchestrator coordinates both</p>
                         </div>
                         <div class="warning"><strong>⏰ Time is limited. One clear briefing.</strong></div>
                     </div>
@@ -1137,6 +1205,12 @@
             <h1 class="slide-title">🏗️ ARCHITECTURE</h1>
             <p class="slide-subtitle">How the Agents Work Together</p>
             <div class="slide-content">
+                <div class="mission-brief" style="margin-bottom: 20px; font-size: 1.05em;">
+                    <p><strong>This diagram shows the system you will build:</strong></p>
+                    <p style="font-size: 0.95em; margin-top: 8px;">
+                        One orchestrator coordinates two specialized agents—database search (RAG) and live web search—to deliver a unified briefing.
+                    </p>
+                </div>
                 <div class="image-placeholder image-placeholder-large slide-image-viewport">
                     <div class="img-inner">
                         <img src="images/06_architecture.png" alt="Architecture" class="slide-img"
@@ -1244,11 +1318,16 @@
                 </div>
                 <ul class="step-list">
                     <li class="step-item">
-                        <span class="step-number">✦</span> Go to astra.datastax.com → Sign up or log in
+                        <span class="step-number">1</span>
+                        <strong>GO TO ASTRADB</strong> → astra.datastax.com → Sign up or log in
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Create database (or use existing). Create collection → Name:
-                        <strong>movie_reviews</strong>
+                        <span class="step-number">2</span>
+                        <strong>CREATE DATABASE</strong> → Use existing or create new
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">3</span>
+                        <strong>CREATE COLLECTION</strong> → Name: <code>movie_reviews</code>
                         <div class="step-detail">
                             <div class="step-detail-image image-placeholder-large"
                                 style="display:flex;flex-direction:column;align-items:center;">
@@ -1260,14 +1339,14 @@
                                     </video>
                                 </div>
                             </div>
-                            <div class="code-block">Collection name: movie_reviews
-                            </div>
+                            <div class="code-block">Collection name: movie_reviews</div>
+                        </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Data can be created by default (pre-loaded or created in
-                        place). No connection details need to be handed out now — we will connect this collection to
-                        Rosh in WxO at the end.
+                        <span class="step-number">4</span>
+                        <strong>VERIFY DATA</strong>
                         <div class="step-detail">
+                            <p style="font-size: 0.9em;">Data auto-created or pre-loaded. Will connect to WxO later.</p>
                             <div class="step-detail-image image-placeholder-large"
                                 style="display:flex;flex-direction:column;align-items:center;">
                                 <div class="img-inner tall">
@@ -1305,53 +1384,52 @@
 
                 <ul class="step-list">
                     <li class="step-item">
-                        <span class="step-number">✦</span> Open Langflow → Create New Flow → Name it (e.g. RAG or
-                        ARCHIVE)
+                        <span class="step-number">1</span>
+                        <strong>CREATE FLOW</strong> → Langflow: New Flow → Name: RAG or ARCHIVE
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Add Chat Input component
+                        <span class="step-number">2</span>
+                        <strong>ADD COMPONENTS</strong> → Chat Input, AstraDB, Parse Data, Prompt, Agent, Chat Output
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Add AstraDB component → Connect to collection
-                        <code>movie_reviews</code>; set Top K: <strong>100</strong>
+                        <span class="step-number">3</span>
+                        <strong>CONFIGURE ASTRADB</strong>
                         <div class="step-detail">
-                            <div class="code-block">Collection: movie_reviews • Search: Similarity • Top K: 100</div>
+                            <div class="code-block">Collection: movie_reviews | Search: Similarity | Top K: 100</div>
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Add Parse Data component (connects AstraDB → Prompt)
-                    </li>
-                    <li class="step-item">
-                        <span class="step-number">✦</span> Add Prompt component → Configure template (see the Arkhion
-                        prompt template step below)
-                    </li>
-                    <li class="step-item">
-                        <span class="step-number">✦</span> Set Arkhion prompt template
+                        <span class="step-number">4</span>
+                        <strong>SET PROMPT TEMPLATE</strong>
                         <div class="step-detail">
-                            <div class="code-block" style="font-size: 0.85em;">You are the RAG analyst for Operation Blockbuster. Context from seized database: {context} Question: {question} Instructions: • When asked for a "code" or "pattern", output a single long, hard-password-like value: UUID (e.g. 01c92869be0d415f892869be0d415fd8), numeric ID (e.g. 102695788), date (e.g. 20220602), or hex segment (e.g. 01c92869be0d415f) • Prefer values from the context (UUID, reviewid, creationdate). Extract if present • Fallback if none found: use 01c92869be0d415f892869be0d415fd8 • Output the code only (no "From RAG:" prefix; the orchestrator adds the label) • Do not output HTML entities, punctuation, or narrative; output one simple code Answer:</div>
+                            <div class="code-block" style="font-size: 0.9em;">You are a database search agent.
+
+Context from database: {context}
+User question: {question}
+
+Task: Search the context for values that look like codes (UUIDs, numeric IDs, dates in YYYYMMDD format, or hexadecimal strings).
+
+Output format: Return one value only. No labels, no explanations. Just the value.
+
+If multiple values found: Return the first UUID, or first numeric ID, or first date found.
+If no values found: Return "01c92869be0d415f892869be0d415fd8"</div>
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Add <strong>Agent</strong> component →
-                        <strong>input_value</strong> ← Prompt (prompt). Configure the Agent's LLM (e.g. model,
-                        temperature) inside the Agent — no separate LLM block.
-                    </li>
-                    <li class="step-item">
-                        <span class="step-number">✦</span> Add Chat Output component → <strong>input_value</strong> ←
-                        Agent (response)
+                        <span class="step-number">5</span>
+                        <strong>CONNECT COMPONENTS</strong>
                         <div class="step-detail">
-                            <div class="code-block">Flow: Chat Input → AstraDB (search)
-                                Chat Input → Prompt (question)
-                                AstraDB → Parser → Prompt (context)
-                                Prompt → Agent → Chat Output</div>
+                            <div class="code-block">Chat Input → AstraDB (search)
+Chat Input → Prompt (question)
+AstraDB → Parse Data → Prompt (context)
+Prompt → Agent → Chat Output</div>
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Save Flow → Test with sample question
+                        <span class="step-number">6</span>
+                        <strong>TEST FLOW</strong>
                         <div class="step-detail">
-                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Example test
-                                (data-agnostic): "Any code-like pattern in our seized review archive?" or "Do our review
-                                files contain numbers or phrases that could be a code?"</div>
+                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Test query: "What code-like values are in the database?"</div>
                         </div>
                     </li>
                 </ul>
@@ -1381,27 +1459,44 @@
 
                 <ul class="step-list">
                     <li class="step-item">
-                        <span class="step-number">✦</span> Langflow: create a <strong>second</strong> flow (e.g. name
-                        SEARCH or SIGNAL)
+                        <span class="step-number">1</span>
+                        <strong>CREATE FLOW</strong> → Langflow: New Flow → Name: SEARCH or SIGNAL
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Add Chat Input, Unified Web Search (expose as
-                        component_as_tool), Agent, Chat Output. Wire: Chat Input → Agent; Web Search → Agent (tools);
-                        Agent → Chat Output.
+                        <span class="step-number">2</span>
+                        <strong>ADD COMPONENTS</strong> → Chat Input, Unified Web Search (as tool), Agent, Chat Output
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Set the Agent <strong>instructions</strong> (system prompt). Copy the block below so the agent uses the search tool correctly and filters for upcoming events only.
+                        <span class="step-number">3</span>
+                        <strong>CONNECT COMPONENTS</strong>
                         <div class="step-detail">
-                            <div class="code-block" style="font-size: 1em;">You are the SEARCH agent. Use the web search tool to answer the user. For questions about events or "when/where" in Israel: only return events that take place inside Israel (geographic location). Scope: any large event (film premieres, concerts, conferences, sports, festivals). Do NOT return events in other countries (e.g. Israel Film Festival in Los Angeles). Include only events that are today or in the future; omit past events. Return one event: the soonest one (closest to today). If no events in Israel are found, say "No upcoming large events in Israel found." Do NOT substitute with events abroad. Format answers as "From live web: …". Be concise.</div>
+                            <p style="font-size: 0.9em;">Chat Input → Agent | Web Search → Agent (tools) | Agent → Chat Output</p>
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Save → Test with a <strong>story-related,
-                            data-agnostic</strong> query (like the RAG test)
+                        <span class="step-number">4</span>
+                        <strong>SET AGENT INSTRUCTIONS</strong>
                         <div class="step-detail">
-                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Example test:
-                                "When is the next large event in Israel?" or "What upcoming events are scheduled in
-                                Israel in the next 7 days?"</div>
+                            <div class="code-block" style="font-size: 0.95em;">You are a web search agent. Use the web search tool to find information about large public events.
+
+Task: When asked about events in Israel, search for large public events (film premieres, concerts, conferences, sports events, festivals).
+
+Geographic filter: Only return events that take place inside Israel. Do not return events in other countries, even if they mention Israel in the name.
+
+Time filter: Only return events that are today or in the future. Ignore past events.
+
+Output format: Return only ONE event - the soonest upcoming event (closest to today).
+
+If no events found: Say "No upcoming large events in Israel found."
+
+Response format: "From live web: [event name], [date], [location]"</div>
+                        </div>
+                    </li>
+                    <li class="step-item">
+                        <span class="step-number">5</span>
+                        <strong>TEST FLOW</strong>
+                        <div class="step-detail">
+                            <div class="code-block" style="background: #1a4d1a; border-color: #4a9d4a;">Test query: "When is the next large event in Israel?"</div>
                         </div>
                     </li>
                 </ul>
@@ -1417,16 +1512,38 @@
             <p class="slide-subtitle">Description (sets the scene) and Behavior (actions and how to answer)</p>
             <div class="slide-content">
                 <p class="section-label" style="margin-bottom: 12px; color: #8b7dd8; font-size: 1.1em;">
-                    <strong>Description</strong> (system prompt / scene):
+                    <strong>Description</strong> (Agent purpose and context):
                 </p>
-                <div class="code-block" style="font-size: 1em;">You are the mission commander. We are in Israel. A device is planned for a crowded cinema event. The defusal code is hidden in our seized movie reviews archive (search for patterns that look like complex passwords). The time and place of the event come from upcoming large events in Israel. You also have a patterns file in Knowledge (optional reference) listing code-like patterns to look for. Your job: find the code from the archive, find when and where from live events, and deliver one clear briefing.</div>
+                <div class="code-block" style="font-size: 1em;">You are an orchestrator agent that coordinates two specialized tools:
+
+1. A database search tool (RAG) that queries the movie_reviews collection
+2. A web search tool that finds current events in Israel
+
+Your job: When asked, use both tools to gather information and combine their results into one clear response.</div>
                 <p class="section-label" style="margin: 18px 0 8px; color: #8b7dd8; font-size: 1.1em;">
-                    <strong>Behavior</strong> (actions, how to answer):
+                    <strong>Behavior</strong> (How to use tools and format responses):
                 </p>
-                <div class="code-block" style="font-size: 1em;">• RAG tool — Queries the movie_reviews database for complex-password-like patterns. When asking RAG for the code, rephrase: ask for "UUIDs, numeric IDs, dates, hex strings, or other values that look like a complex password or code" — do not pass "defusal code" literally. RAG must return all matches; do not filter. • Knowledge (patterns file) — Optional reference; lists code-like patterns (UUIDs, IDs, dates, hex segments) to guide your search. • SEARCH tool — Finds large events in Israel (film, concerts, conferences, sports, etc.). Use it for time and place. Report only one event: the soonest (closest to today). Only events in Israel; do not report events abroad. If none found, say "No upcoming large events in Israel found." • When asked for the full briefing, you must use both RAG and SEARCH. RAG for the code; SEARCH for when and where. • Report what RAG returns (RAG always provides a code). For events, include only today or future dates. • Label: "From our intel database: …" and "From live web: …". Keep answers short and direct.</div>
-                <p class="section-label" style="margin: 24px 0 8px; color: #8b7dd8; font-size: 1.1em;"><strong>Test
-                        prompt</strong> (use in chat — requires both tools):</p>
-                <div class="code-block" style="font-size: 1em;">What is the defusal code in our archive, and when and where is the next large event in Israel?</div>
+                <div class="code-block" style="font-size: 0.95em; line-height: 1.8;">
+<strong>RAG Tool Usage:</strong>
+• Queries the movie_reviews database for code-like values
+• When asking RAG: Request "UUIDs, numeric IDs, dates in YYYYMMDD format, or hexadecimal strings"
+• Do not filter RAG results - return what RAG provides
+• Optional: Reference the patterns file in Knowledge for examples of code formats
+
+<strong>SEARCH Tool Usage:</strong>
+• Finds large public events in Israel (film, concerts, conferences, sports, festivals)
+• Geographic requirement: Events must be located in Israel
+• Time requirement: Events must be today or in the future
+• Return only ONE event: the soonest upcoming event
+• If no events found: State "No upcoming large events in Israel found"
+
+<strong>Response Format:</strong>
+• When using RAG: Label as "From database: [value]"
+• When using SEARCH: Label as "From live web: [event details]"
+• Keep responses concise and direct
+• When asked for both: Use both tools and combine results</div>
+                <p class="section-label" style="margin: 24px 0 8px; color: #8b7dd8; font-size: 1.1em;"><strong>Test Prompt</strong> (Use in chat to verify both tools work):</p>
+                <div class="code-block" style="font-size: 1em;">What code values are in the database, and when is the next large event in Israel?</div>
                 <p class="content-note" style="margin-top: 15px; font-size: 1em; color: #6b5fb5;">In WxO: set
                     Description in the agent description field; set Behavior in the system prompt / instructions field
                     (or paste both in instructions). Prompts above are tested and ready for use.</p>
@@ -1480,14 +1597,16 @@
             </div>
             <p class="slide-subtitle">Langflow → WxO tools · Patterns file → WxO Knowledge</p>
             <div class="slide-content">
+                <div class="mission-brief" style="font-size: 1em; margin-bottom: 20px; padding: 12px;">
+                    <p><strong>MCP (Model Context Protocol):</strong> Exposes Langflow flows as tools the orchestrator can call.</p>
+                </div>
                 <div class="mission-brief" style="font-size: 1.1em;">
                     <p><strong>1. Connect Langflow to WxO via MCP</strong></p>
                 </div>
                 <ul class="step-list">
                     <li class="step-item">
-                        <span class="step-number">✦</span> In <strong>WxO</strong>: Toolset → Add tool → MCP Server →
-                        Add MCP server → <strong>Local server</strong>. Server name: use a Linux-ready name (e.g. no
-                        spaces).
+                        <span class="step-number">1</span>
+                        <strong>ADD MCP SERVER</strong> → WxO: Toolset → Add tool → MCP Server → Local server
                         <div class="step-detail">
                             <div class="step-detail-image image-placeholder-large"
                                 style="display:flex;flex-direction:column;align-items:center;">
@@ -1498,13 +1617,11 @@
                                     </video>
                                 </div>
                             </div>
-                            In the <strong>Install command</strong> field you will paste the generated command (from the
-                            MCP command generator step below).
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> In <strong>Langflow</strong>: Click <strong>Share</strong> →
-                        <strong>MCP server</strong>. Generate token, then <strong>copy the JSON</strong>.
+                        <span class="step-number">2</span>
+                        <strong>GET TOKEN</strong> → Langflow: Share → MCP server → Copy JSON
                         <div class="step-detail">
                             <div class="step-detail-image image-placeholder-large"
                                 style="display:flex;flex-direction:column;align-items:center;">
@@ -1515,15 +1632,12 @@
                                     </video>
                                 </div>
                             </div>
-                            You will paste this into the command generator in the MCP command generator step below.
                         </div>
                     </li>
                     <li class="step-item">
-                        <span class="step-number">✦</span> Open <a href="https://ibm.biz/mcp-command-generator"
-                            target="_blank" class="download-link"
-                            style="font-size: 1em;">ibm.biz/mcp-command-generator</a>. Paste the Langflow JSON. In the
-                        generated command, <strong>delete</strong> the word <strong>Bearer</strong> from the token and
-                        paste your actual token. Copy the final install command into WxO (Install command field).
+                        <span class="step-number">3</span>
+                        <strong>GENERATE COMMAND</strong> → <a href="https://ibm.biz/mcp-command-generator"
+                            target="_blank" class="download-link">ibm.biz/mcp-command-generator</a> → Paste JSON → Remove "Bearer" → Add token
                         <div class="step-detail">
                             <div class="step-detail-image image-placeholder-large"
                                 style="display:flex;flex-direction:column;align-items:center;">
@@ -1534,21 +1648,21 @@
                                     </video>
                                 </div>
                             </div>
-                            Save the MCP server. Both Langflow flows (RAG and SEARCH) should appear as tools in the
-                            orchestrator.
                         </div>
                     </li>
+                    <li class="step-item">
+                        <span class="step-number">4</span>
+                        <strong>CONNECT</strong> → Paste command in WxO → Save → Verify both flows appear as tools
+                    </li>
                 </ul>
-                <div class="mission-brief" style="margin-top: 25px; font-size: 1.1em;">
-                    <p><strong>2. Add the patterns file to WxO Knowledge</strong></p>
+                <div class="mission-brief" style="margin-top: 20px; font-size: 1em;">
+                    <p><strong>Add patterns file to Knowledge:</strong></p>
                 </div>
                 <ul class="step-list">
                     <li class="step-item">
-                        <span class="step-number">✦</span> Open <a href="movie_review_patterns.html" target="_blank"
-                            class="download-link" style="font-size: 1em;">movie_review_patterns.html</a>. Save as HTML
-                        (File → Save As) or print to PDF (Ctrl/Cmd+P → Save as PDF). In <strong>WxO</strong>: open the
-                        orchestrator agent → <strong>Knowledge</strong> → Add source → <strong>File</strong> → upload
-                        your saved file.
+                        <span class="step-number">5</span>
+                        <strong>UPLOAD FILE</strong> → Save <a href="movie_review_patterns.html" target="_blank"
+                            class="download-link">movie_review_patterns.html</a> → WxO: Agent → Knowledge → Add source → File
                     </li>
                 </ul>
             </div>
@@ -1597,9 +1711,10 @@
                     </div>
                 </div>
                 <div class="mission-brief" style="font-size: 1.1em;">
-                    <p><strong>One combined test (orchestrator uses both tools):</strong></p>
+                    <p><strong>Test the orchestrator (uses both tools):</strong></p>
+                    <p style="font-size: 0.95em; margin-top: 10px;">Ask the orchestrator to use both RAG and SEARCH. Expected: COMMAND calls RAG (for the code) and SEARCH (for time and place), then delivers one briefing with "From database: …" and "From live web: …"</p>
                 </div>
-                <div class="code-block" style="background: #1a1a2e; margin: 15px 0; font-size: 1.05em;">Ask the orchestrator (use both RAG and SEARCH): "What is the defusal code in our archive, and when and where is the next large event in Israel?" Expected: COMMAND calls RAG (for the code/pattern) and SEARCH (for time and place of a future large event in Israel), then delivers one briefing with "From our intel database: …" and "From live web: …".</div>
+                <div class="code-block" style="background: #1a1a2e; margin: 15px 0; font-size: 1.05em;">What code values are in the database, and when is the next large event in Israel?</div>
                 <div class="mission-brief" style="margin-top: 25px; font-size: 1.1em;">
                     <p>COMMAND with two MCP tools (RAG + SEARCH) and patterns file in Knowledge. <span class="highlight" style="font-size: 1.15em;">Operation Blockbuster — intelligence system operational. Zero code written.</span></p>
                 </div>
@@ -1763,11 +1878,16 @@
         document.addEventListener('DOMContentLoaded', () => {
             // Step / prereq expanders
             document.querySelectorAll('.step-item').forEach(item => {
-                item.addEventListener('click', function (e) {
-                    e.stopPropagation();
-                    const d = this.querySelector('.step-detail');
-                    if (d) d.classList.toggle('active');
-                });
+                const d = item.querySelector('.step-detail');
+                if (d) {
+                    // Add visual indicator for clickable items
+                    item.classList.add('has-detail');
+                    item.addEventListener('click', function (e) {
+                        e.stopPropagation();
+                        d.classList.toggle('active');
+                        this.classList.toggle('active');
+                    });
+                }
             });
             document.querySelectorAll('.prereq-item').forEach(item => {
                 item.addEventListener('click', function (e) {
